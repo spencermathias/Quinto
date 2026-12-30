@@ -1,3 +1,7 @@
+html {
+	overscroll-behavior:none;
+}
+
 body {
 	height:100%;
 }
@@ -23,17 +27,18 @@ body {
 	overflow:hidden;
 }
 
-
 #middle {
-	height:100vh;
+	flex: 1;
 	display: flex;
 	flex-direction: row;
+	max-height:100%;
 }
 
 #gameAndOverlay{
 	display: flex;
 	flex-direction: column;
-	width:80%;
+	flex:8;
+	position:relative;
 }
 
 #content {
@@ -47,17 +52,22 @@ body {
 
 #gameBoard {
 	display: none; /* none */
+	flex:1;
+	width:100%;
+	height:100%;
 	/* cursor: default; */
 	/* border:1px solid #ffffff; */
 }
 
 #sidebar {
 	/* border: 1px solid #00aa00; */
-	width: 20%;
+	flex:2;
 	/* min-width: 200px; */
 	padding: 5px;
 	color: #FFFFFF;
 	background: #888888;
+	display: flex;
+	flex-direction:column;
 }
 
 * { /* keeps boxes from being bigger than they are*/
@@ -93,11 +103,13 @@ body {
 }
 
 #users{
-	height: 20vh;
+	max-height: 40%;
+	display: flex;
+	flex-direction: column;
+	flex: 0 1 0;
 }
 
 #userlist{
-	height:100%;
 	overflow-y: hidden;
 }
 
@@ -106,19 +118,87 @@ body {
 }
 
 #chat{
-	height: 75vh;
+	display:flex;
+	flex-direction:column;
+	overflow:hidden;
+	flex: 1 1 0;
 }
 
 #chatlog{
 	overflow-y: hidden;
-	height: 90%;
+	flex: 1 1 0;
+	min-height: 3em;
 }
 
 #chatlog:hover{
 	/*overflow-y: scroll;/* no need since the scroll bottom locks the scroll bar*/
 }
 
+#bidOverlay{
+	display: none; /*none*/
+	background: rgba(0,0,0,.5);
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	align-self: flex-start;
+	width: 100%;
+	position:absolute;
+}
 
+#bidTitle{
+	display: flex;
+	margin-top: .5vh;
+	font-size: 2em;
+	max-height: 30px;
+	/* border:1px solid #ffffff; */
+}
+
+#bidArray{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: row;
+	margin-top: 0;
+	margin-bottom: 0;
+	padding: .5vh;
+	width: 100%;
+	/* border:1px solid #ffffff; */
+}
+
+#leadMessage{
+	display: none;
+	color: yellow;
+	font-size: 2em;
+	max-height: 30px;
+	margin-top: 0;
+	margin-bottom: .5vh;
+	/* border:1px solid #ffffff; */
+}
+
+.bidButton {
+	display: flex;
+	height: 6vw;
+
+	flex: 1;
+	background: #aaaaaa;
+	cursor: default;
+	justify-content: center;
+	align-items: center;
+	flex-direction: row;
+	line-height: 1;
+	font-size: 2em;
+	border-radius: 4px;
+	
+	margin: .15em;
+}
+
+.bidButton.selected{
+	background: #888888;
+}
+
+.bidButton:hover {
+	background: #888888;
+}
 
 ::-webkit-scrollbar {
     width: 12px;
